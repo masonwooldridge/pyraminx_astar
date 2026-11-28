@@ -1,10 +1,10 @@
 # Pyraminx Search Lab
 
-This project began as an Introduction to Artificial Intelligence course assignment and was later expanded and refined to demonstrate the skills I developed afterward in C++, search algorithms, testing, benchmarking, and WebAssembly.
-
-It is a C++20 solver for a four-layer tetrahedral twisty puzzle. The project compares breadth-first search, A*, and memory-bounded IDA* using admissible heuristics, including a reverse-generated pattern database.
+A C++20 solver and browser visualizer for a four-layer Pyraminx. In five depth-4 scrambles, A* with a pattern database expanded a median of 73 nodes, versus 26,764 for BFS.
 
 [Try the live WebAssembly demo](https://masonwooldridge.github.io/pyraminx_astar/)
+
+This project began as an Introduction to Artificial Intelligence course assignment and was later expanded and refined to demonstrate the skills I developed afterward in C++, search algorithms, testing, benchmarking, and WebAssembly.
 
 The original 1,300-line prototype is preserved in [`legacy/`](legacy/). The current implementation provides a reusable solver library, command-line interface, automated tests, deterministic benchmarks, and a browser visualizer powered by the same C++ core.
 
@@ -19,7 +19,7 @@ The original 1,300-line prototype is preserved in [`legacy/`](legacy/). The curr
 
 ## Performance
 
-In the fixed-seed benchmark suite, A* with the pattern database expanded 73 median nodes at scramble depth 4, compared with 26,764 for BFS—a 99.7% reduction. IDA* used an estimated 0.8 KiB of search storage at the same depth.
+At depth 4, A* with the pattern database expanded 99.7% fewer median nodes than BFS. IDA* used an estimated 0.8 KiB of search storage at the same depth.
 
 Results were measured on Apple Clang 17 in a release build using five cases per depth. Times are machine-specific, and memory figures estimate stored states and container overhead rather than process RSS. See [`benchmarks/results.md`](benchmarks/results.md) for the full results and methodology.
 
